@@ -3,6 +3,18 @@ description: 移植自 devchristian1337/loon-plugins Spotify 插件 (2026-11-10)
 author: devchristian1337
 homepage: https://github.com/devchristian1337/loon-plugins
 icon: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/spotify.png
+compat_arguments:
+  SPOT_PROTO_REMOTE_DISABLED: "true"
+  SPOT_PROTO_LOCAL_DISABLED: "false"
+  HIDE_DISCOVERY_FEED_DISABLED: "false"
+  HIDE_MEMBERSHIP_INFO_DISABLED: "false"
+  HIDE_AI_DJ_DISABLED: "false"
+compat_arguments_desc: |
+  与原版插件开关一一对应, 在主配置的模块引用处用 compat_arguments 改:
+  SPOT_PROTO_REMOTE_DISABLED / SPOT_PROTO_LOCAL_DISABLED: 配置补丁二选一, 默认远程禁用(true)、本地启用(false), 即原版 spot_remote_config 关闭用本地快照; 改用远程补丁时两个值对调
+  HIDE_DISCOVERY_FEED_DISABLED: 隐藏播放页发现流, 默认 false (开启隐藏)
+  HIDE_MEMBERSHIP_INFO_DISABLED: 隐藏设置里会员信息, 默认 false (开启隐藏)
+  HIDE_AI_DJ_DISABLED: 隐藏 AI DJ, 默认 false (开启隐藏)
 
 rules:
   - and:
@@ -33,10 +45,13 @@ url_rewrites:
     location: http://reject/
   - match: '^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/watch-feed-entrypoints/v\d/discovery-from-seed'
     location: http://reject-dict/
+    disabled: {{{HIDE_DISCOVERY_FEED_DISABLED}}}
   - match: '^https://[\w-]+-spclient\.spotify\.com(?::443)?/pam-view-service/'
     location: http://reject-dict/
+    disabled: {{{HIDE_MEMBERSHIP_INFO_DISABLED}}}
   - match: '37i9dQZF1EYkqdzj48dyYq'
     location: http://reject-dict/
+    disabled: {{{HIDE_AI_DJ_DISABLED}}}
 
 scriptings:
   - http_request:
@@ -69,14 +84,14 @@ scriptings:
       max_size: 4194304
       timeout: 10
   - http_response:
-      name: Spotify protobuf (remote, 默认禁用)
+      name: Spotify protobuf (remote)
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/(bootstrap/v1/bootstrap|user-customization-service/v1/customize)(\?.*)?$'
       script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-eevee.js
       body_required: true
       binary_body: true
       max_size: 4194304
       timeout: 10
-      disabled: true
+      disabled: {{{SPOT_PROTO_REMOTE_DISABLED}}}
   - http_response:
       name: Spotify protobuf (local)
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/(bootstrap/v1/bootstrap|user-customization-service/v1/customize)(\?.*)?$'
@@ -85,6 +100,7 @@ scriptings:
       binary_body: true
       max_size: 4194304
       timeout: 10
+      disabled: {{{SPOT_PROTO_LOCAL_DISABLED}}}
   - http_response:
       name: Spotify protobuf (9.1.98+ 配置)
       match: '^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:remote-config-resolver/v\d+/configuration|nebula/v\d+/configuration/attributes)(?:\?[^#]*)?$'
