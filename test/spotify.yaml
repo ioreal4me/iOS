@@ -1,0 +1,100 @@
+name: Spotify 去广告
+description: 移植自 devchristian1337/loon-plugins Spotify 插件 (2026-11-10), 去广告并解锁部分 Premium 功能, 音质不能设为 Very High, 启用后需重新登录一次
+author: devchristian1337
+homepage: https://github.com/devchristian1337/loon-plugins
+icon: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/spotify.png
+
+rules:
+  - and:
+      match:
+        - domain_suffix:
+            match: spotify.com
+        - protocol:
+            match: quic
+      policy: REJECT
+  - domain:
+      match: aet.spotify.com
+      policy: REJECT
+
+header_rewrites:
+  - delete:
+      match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/user-customization-service/v1/customize'
+      name: if-none-match
+      type: request
+  - delete:
+      match: '^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:remote-config-resolver/v\d+/configuration|nebula/v\d+/configuration/attributes)(?:\?[^#]*)?$'
+      name: if-none-match
+      type: request
+
+url_rewrites:
+  - match: '^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon'
+    location: http://reject-dict/
+  - match: '^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:ads/|ad-logic/|[^?#]*/ad-on-app-open|premium-marketing/upsellOffer)'
+    location: http://reject/
+  - match: '^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/watch-feed-entrypoints/v\d/discovery-from-seed'
+    location: http://reject-dict/
+  - match: '^https://[\w-]+-spclient\.spotify\.com(?::443)?/pam-view-service/'
+    location: http://reject-dict/
+  - match: '37i9dQZF1EYkqdzj48dyYq'
+    location: http://reject-dict/
+
+scriptings:
+  - http_request:
+      name: Spotify gabo
+      match: '^https://(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)/gabo-receiver-service'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-gabo.js
+      timeout: 10
+  - http_response:
+      name: Spotify 搜索广告
+      match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoSearchAd.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: Spotify 首页广告
+      match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/casita/v./home/'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoHomeAd.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: Spotify 滚动广告
+      match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/scrollsita/v./scroll/spotify'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoScrollAd.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: Spotify protobuf (remote, 默认禁用)
+      match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/(bootstrap/v1/bootstrap|user-customization-service/v1/customize)(\?.*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-eevee.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+      disabled: true
+  - http_response:
+      name: Spotify protobuf (local)
+      match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/(bootstrap/v1/bootstrap|user-customization-service/v1/customize)(\?.*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: Spotify protobuf (9.1.98+ 配置)
+      match: '^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:remote-config-resolver/v\d+/configuration|nebula/v\d+/configuration/attributes)(?:\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+
+mitm:
+  hostnames:
+    - spclient.wg.spotify.com
+    - "*spclient.spotify.com"

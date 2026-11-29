@@ -1,0 +1,112 @@
+name: YouTube 去广告
+description: 移植自 devchristian1337/loon-plugins YouTube 插件 (2026-11-07), 去除信息流/搜索/Shorts/播放器广告, 需 MITM 并信任证书
+author: devchristian1337
+homepage: https://github.com/devchristian1337/loon-plugins
+icon: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/youtube.png
+
+rules:
+  - and:
+      match:
+        - domain:
+            match: youtubei.googleapis.com
+        - protocol:
+            match: udp
+        - dest_port:
+            match: "443"
+      policy: REJECT
+  - and:
+      match:
+        - domain:
+            match: youtubei-att.googleapis.com
+        - protocol:
+            match: udp
+        - dest_port:
+            match: "443"
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix:
+            match: googlevideo.com
+        - protocol:
+            match: quic
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix:
+            match: googlevideo.com
+        - protocol:
+            match: udp
+        - dest_port:
+            match: "443"
+      policy: REJECT
+
+url_rewrites:
+  - match: '^https://[a-z0-9-]+\.googlevideo\.com/initplayback(\?[^#]*)?$'
+    location: http://reject-video/
+
+header_rewrites:
+  - replace:
+      match: '^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/'
+      name: Alt-Svc
+      value: clear
+      type: response
+
+scriptings:
+  - http_request:
+      name: YouTube 配置请求
+      match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)/youtubei/v1/log_event(\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_request:
+      name: YouTube 播放请求
+      match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$|^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/player/ad_break(\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: YouTube 配置缓存
+      match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)/youtubei/v1/(?:config|log_event)(\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: YouTube 底栏
+      match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)/youtubei/v1/guide(\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: YouTube 信息流广告
+      match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(browse|next|search)(\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+  - http_response:
+      name: YouTube 播放响应
+      match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(player|get_watch)(\?[^#]*)?$|^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/reel/reel_watch_sequence(?:\?[^#]*)?$'
+      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      body_required: true
+      binary_body: true
+      max_size: 4194304
+      timeout: 10
+
+mitm:
+  hostnames:
+    - youtubei.googleapis.com
+    - youtubei-att.googleapis.com
+    - youtube.com
+    - www.youtube.com
+    - m.youtube.com
+    - music.youtube.com
+    - "*.googlevideo.com"
