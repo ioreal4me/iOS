@@ -86,7 +86,7 @@ scriptings:
   - schedule:
       name: YouTube 定时更新黑名单频道
       cron: "0 * * * *"
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request.min.js
       timeout: 10
       disabled: {{{BLOCKED_UPDATE_SCRIPT_DISABLED}}}
       arguments:
@@ -94,7 +94,7 @@ scriptings:
   - http_request:
       name: YouTube 字幕翻译
       match: '^https://(?:www\.|m\.)?youtube\.com/api/timedtext\?[^#]+$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request.min.js
       timeout: 10
       disabled: {{{TRANSLATION_SCRIPT_DISABLED}}}
       arguments:
@@ -102,7 +102,7 @@ scriptings:
   - http_request:
       name: YouTube 画质研究采样
       match: '^https://[\w-]+\.googlevideo\.com/videoplayback(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -113,7 +113,7 @@ scriptings:
   - http_request:
       name: YouTube 日志与导出
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:browse|next|search|reel/reel_watch_sequence)(\?[^#]*)?$|^https://[\w-]+\.googlevideo\.com/videoplayback\?[^#]*$|^http://youtube-logs\.invalid(?::80)?(?:/[^#]*)?$|^https://[\w-]+\.googlevideo\.com/initplayback(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request.min.js
       timeout: 10
       disabled: {{{LOGGING_SCRIPT_DISABLED}}}
       arguments:
@@ -121,7 +121,7 @@ scriptings:
   - http_request:
       name: YouTube 配置请求
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)/youtubei/v1/log_event(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -131,7 +131,7 @@ scriptings:
   - http_response:
       name: YouTube 全量媒体采样
       match: '^https://[\w-]+\.googlevideo\.com/(?:videoplayback|initplayback)(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -142,7 +142,7 @@ scriptings:
   - http_response:
       name: YouTube 媒体响应日志
       match: '^https://[\w-]+\.googlevideo\.com/(?:videoplayback|initplayback)(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response.min.js
       max_size: 4194304
       timeout: 10
       disabled: {{{MEDIA_LOG_SCRIPT_DISABLED}}}
@@ -151,7 +151,7 @@ scriptings:
   - http_response:
       name: YouTube 配置缓存
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)/youtubei/v1/(?:config|log_event)(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -161,7 +161,7 @@ scriptings:
   - http_request:
       name: YouTube 播放请求
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$|^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/player/ad_break(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -171,7 +171,7 @@ scriptings:
   - http_response:
       name: YouTube 底栏
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/guide(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -181,7 +181,7 @@ scriptings:
   - http_response:
       name: YouTube 信息流广告
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(browse|next|search)(\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
@@ -191,7 +191,7 @@ scriptings:
   - http_response:
       name: YouTube 播放响应
       match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(player|get_watch)(\?[^#]*)?$|^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/reel/reel_watch_sequence(?:\?[^#]*)?$'
-      script_url: https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js
+      script_url: https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response.min.js
       body_required: true
       binary_body: true
       max_size: 4194304
