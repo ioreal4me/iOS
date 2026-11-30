@@ -28,9 +28,6 @@ rules:
   - domain:
       match: cloudpush.jd.com
       policy: REJECT
-  - domain:
-      match: vod.300hu.com
-      policy: REJECT
 
 url_rewrites:
   - match: '^https?://[a-z0-9]+\.360buyimg\.com/mobilecms/s1\d{3}x2\d{3}_jfs/'
