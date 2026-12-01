@@ -1,12 +1,8 @@
 /**
- * 酷安 (Coolapk) — Quantumult X script-response-body
- * Converted from Kris's Egern module (github-pure/Egern/coolapk.yaml).
- * Each Egern response_jq filter becomes one branch below, dispatched by
- * $request.url, replicating the jq logic exactly (same fields, conditions,
- * values). jq truthiness differs from JS: only false and null are falsy in
- * jq (0 and "" are truthy), so jqT() is used wherever jq tests a value.
- * Any parse/logic error passes the original body through unchanged
- * ($done({})), mirroring the source filters' `try ... catch .`.
+ * 酷安去广告 (Quantumult X script-response-body)
+ * 按 $request.url 分发, 清除各接口响应中的广告卡片与推广内容。
+ * 真值判断用 jqT(): 只有 false 和 null 为假 (0 和 "" 为真)。
+ * 任何错误都透传原响应 ($done({}))。
  */
 
 function jqT(v) { return v !== null && v !== undefined && v !== false; }

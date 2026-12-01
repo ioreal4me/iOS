@@ -1,10 +1,6 @@
 /**
  * 闲鱼去广告 — Quantumult X script-response-body
- * Converted from:
- *   (S) Script/goofish.js — Egern script, 7 branches (S1-S7), ported branch-for-branch.
- *   (J) Egern/goofish.yaml rewrites — 18 response_jq entries (J1-J17 + my.adapter jq),
- *       folded in as URL branches. The my.adapter jq (J18) and the Egern script's
- *       branch 3 (S3) do the same work, so they are merged into ONE branch below.
+ * 按接口分发, 清理响应中的广告字段与推广内容。
  * Branch on $request.url, parse $response.body, $done({body: JSON.stringify(obj)}).
  * Parse error / no branch matched -> $done({}) passthrough. 
  */
@@ -24,7 +20,7 @@
     var data = obj.data;
     var matched = true;
 
-    // ---------- (S) branches ported from Script/goofish.js ----------
+    // ---------- 接口分支 (一) ----------
 
     // S1. 首页商品信息流广告 mtop.taobao.idlehome.home.nextfresh
     if (url.indexOf("/mtop.taobao.idlehome.home.nextfresh") !== -1) {
@@ -53,8 +49,7 @@
       data.homeTopList = [];
     }
     // S2. 定位地区页面信息流广告 mtop.taobao.idle.local.home
-    // (effective Egern scope: the scripting match required "/" or end right
-    //  after ".home", so local.home.top etc. are NOT handled here)
+    // (匹配范围: ".home" 后须为 "/" 或结尾, local.home.top 等不在此处理)
     else if (/\/mtop\.taobao\.idle\.local\.home(?:\/|\?|$)/.test(url)) {
       if (!data) { $done({}); return; }
       if (Array.isArray(data.sections)) {
@@ -64,12 +59,8 @@
         });
       }
     }
-    // S3+J18. 个人主页广告 mtop.idle.user.page.my.adapter
-    // Egern branch 3 and the yaml jq entry are the same mutations, merged once:
-    //   sections kept = index "0"/"1"/"3"; delete the index-"0" section's
-    //   item.level (会员等级 strip); data.ability = [].
-    // (jq deletes sections[0].item.level after filtering; the Egern script's
-    //  the index-"0" section. Same result whenever an index-"0" section exists.)
+    // S3. 个人主页广告 mtop.idle.user.page.my.adapter
+    // 只保留 index "0"/"1"/"3" 的 section; 删除 index-"0" 的 item.level (会员等级条); data.ability 清空。
     else if (url.indexOf("/mtop.idle.user.page.my.adapter") !== -1) {
       if (!data) { $done({}); return; }
       var sections3 = data.container ? data.container.sections : undefined;
@@ -151,9 +142,8 @@
       data.poiName = "";
     }
     // S6. 搜索结果信息流广告 mtop.taobao.idlemtopsearch.search
-    // (effective Egern scope: scripting match required "/" or end right after
-    //  ".search", so search.shade / search.discover / search.activate.tablist
-    //  are NOT handled here — they have their own branches/lines below)
+    // (匹配范围: ".search" 后须为 "/" 或结尾; search.shade / search.discover /
+    //  search.activate.tablist 各有独立分支, 不在此处理)
     else if (/\/mtop\.taobao\.idlemtopsearch\.search(?:\/|\?|$)/.test(url)) {
       if (!data) { $done({}); return; }
       if (Array.isArray(data.resultList)) {
@@ -189,7 +179,7 @@
       }
     }
 
-    // ---------- (J) branches folded from the yaml response_jq entries ----------
+    // ---------- 接口分支 (二) ----------
 
     // J1. widget.refresh.get — jq: .data.homeTopList = []
     else if (url.indexOf("/mtop.taobao.idlehome.widget.refresh.get") !== -1) {

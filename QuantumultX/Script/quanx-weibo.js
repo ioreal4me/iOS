@@ -1,5 +1,5 @@
 // 微博轻享版去广告（Quantumult X script-response-body）
-// 按 $request.url 分发：searchall 递归去广告 + 原 Egern 模块 5 条 response_jq 的 JS 复刻。
+// 按 $request.url 分发: searchall 递归去广告 + 其余接口的广告字段过滤。
 (function () {
   try {
     var url = $request.url;
@@ -10,7 +10,7 @@
     }
     var obj = JSON.parse(body);
 
-    // (a) searchall：移植自 Script/weibo-search.js（Egern 版逻辑原样复刻）
+    // (a) searchall: 递归去广告
     if (/^https?:\/\/api\.weibo\.cn\/2\/searchall\?/.test(url)) {
       var removed = 0;
       var AD_WORDS = ["广告", "廣告", "热推", "熱推"];
