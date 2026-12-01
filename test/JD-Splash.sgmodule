@@ -1,0 +1,29 @@
+#!name=京东开屏去广告
+#!desc=仅去除京东开屏广告（素材断供 + 响应字段清理 + 推送长连接拦截）。基于 y0unge/ad-block-collection 开屏部分。
+#!author=adapted from y0unge
+#!category=去广告
+#!date=2026-12-01
+#!homepage=https://github.com/y0unge/ad-block-collection
+
+[Rule]
+# QUIC 旁路强制回退 TCP（仅拦专用网关，避免影响 H5）
+AND, ((DOMAIN, quic-api.m.jd.com), (PROTOCOL, QUIC)), REJECT
+AND, ((DOMAIN, quic-api.m.jd.com), (PROTOCOL, UDP)), REJECT
+
+# 推送长连接拦截（开屏配置疑似下发通道，实验性增强）
+DOMAIN,jpushsc.m.jd.com,REJECT
+DOMAIN,jpushjd.m.jd.com,REJECT
+DOMAIN,cloudpush.jd.com,REJECT
+
+[URL Rewrite]
+# 开屏全屏图（覆盖所有 360buyimg 分片，s1xxx x 2xxx 竖版）
+^https?:\/\/[a-z0-9]+\.360buyimg\.com\/mobilecms\/s1\d{3}x2\d{3}_jfs\/ - reject
+# 开屏视频
+^https?:\/\/[a-z0-9]+\.360buyimg\.com\/material-video\/ - reject
+
+[Script]
+# 使用原仓库远程脚本（已包含完整开屏清理逻辑）
+http-response ^https?:\/\/((api|api-q|squnit-api|quic-api)\.m\.jd\.com|(squnit-api-)?api-ai\.jd\.com)\/(?:client\.action|api)?(?:$|[\/?#]) script-path=https://raw.githubusercontent.com/y0unge/ad-block-collection/main/JD_remove_ads.js, requires-body=true, timeout=20, tag=JD-Splash
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, squnit-api.m.jd.com, quic-api.m.jd.com, api-q.m.jd.com, api-ai.jd.com, squnit-api-ai.jd.com, *.360buyimg.com
