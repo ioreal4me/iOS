@@ -1,0 +1,11 @@
+name: 京东天幕测试
+description: 拦截指定京东离线包下载，用于天幕测试
+icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/jd.png
+
+url_rewrites:
+  - match: '^https?://storage\d+\.360buyimg\.com/app\.m\.jd\.com/zip/1261643867591340032/'
+    location: http://reject-200/
+
+mitm:
+  hostnames:
+    - "*.360buyimg.com"
