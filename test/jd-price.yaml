@@ -1,7 +1,5 @@
-name: 京东 比价+去开屏
-author: wf021325, y0unge
-description: 去开屏和比价
-homepage: https://github.com/wf021325/qx
+name: 京东
+description: 去开屏广告，京东比价
 icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/jd.png
 
 rules:
