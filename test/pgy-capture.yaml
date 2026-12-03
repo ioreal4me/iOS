@@ -1,4 +1,7 @@
-name: 贝锐蒲公英抓包
+name: 贝锐蒲公英开屏测试
+url_rewrites:
+  - match: '^https://upload-cdn\.orayimg\.com/upload/activity/'
+    location: http://reject-img/
 mitm:
   hostnames:
     - "*.orayimg.com"
