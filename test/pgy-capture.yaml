@@ -4,8 +4,6 @@ url_rewrites:
     location: http://reject-img/
   - match: '^https://tm\.sigmob\.cn/w/config\?appId=53946'
     location: http://reject-200/
-  - match: '^https://tm\.sigmob\.cn/extconfig\?appId=53946'
-    location: http://reject-200/
 mitm:
   hostnames:
     - "*.orayimg.com"
