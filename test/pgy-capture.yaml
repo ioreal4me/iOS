@@ -7,7 +7,4 @@ url_rewrites:
 mitm:
   hostnames:
     - "*.orayimg.com"
-    - "*.oray.com"
-    - "*.oray.net"
-    - "*.pgyapi.com"
     - "*.sigmob.cn"
