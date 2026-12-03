@@ -2,7 +2,7 @@ name: 贝锐蒲公英开屏测试
 url_rewrites:
   - match: '^https://upload-cdn\.orayimg\.com/upload/activity/'
     location: http://reject-img/
-  - match: '^https://tm\.sigmob\.cn/w/config\?appId=53946'
+  - match: '^https://tm\.sigmob\.cn/w/config\?.*appId=53946'
     location: http://reject-200/
 mitm:
   hostnames:
