@@ -1,0 +1,4 @@
+name: 贝锐蒲公英抓包
+mitm:
+  hostnames:
+    - "*.orayimg.com"
