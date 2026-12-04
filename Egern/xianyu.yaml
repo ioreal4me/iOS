@@ -90,6 +90,7 @@ body_rewrites:
   - response_jq:
       match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home/'
       filter: '.data.sections = (.data.sections | map(select(.data.bizType != "AD")))'
+  # ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
   - response_jq:
       match: '^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/'
       filter: '.data.container.sections = (.data.container.sections | map(select(.index == "0" or .index == "1" or .index == "3"))) | del(.data.container.sections[0].item.level) | .data.ability = []'

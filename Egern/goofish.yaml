@@ -169,6 +169,7 @@ rewrites:
     actions:
       - response_body:
           jq: del(.data.bottomBarVO.benefitPointAtmosphere) | .data.components |= map(select(.render != "meanTimeBuyVO"))
+  # ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
   - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/
     actions:
       - response_body:

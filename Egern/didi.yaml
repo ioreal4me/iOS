@@ -67,10 +67,12 @@ rewrites:
   actions:
   - response_body:
       jq: del(.data.disorder_cards.communicate_card) | del(.data.disorder_cards.not_login_bottom_bar) | del(.data.disorder_cards.riding_code_card) | del(.data.disorder_cards.guess_card) | del(.data.disorder_cards.scene_list_card) | del(.data.order_cards) | del(.data.disorder_cards.car_icon.data.icon_info_new_agreement)
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout
   actions:
   - response_body:
       jq: .data |= (.instances |= (to_entries | map(select(.key == "center_base_info_card" or .key == "center_wallet_finance_card" or .key == "center_order_related_card")) | from_entries)) | if .data.instances.center_wallet_finance_card.data.view_info then .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == "优惠卡券")) else . end
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\?
   actions:
   - response_body:
@@ -87,6 +89,7 @@ rewrites:
   actions:
   - response_body:
       jq: .data |= map(select(.name == "daijia_app_estimate_pre_req_switch" or .name == "daijia_agent_car_picture_check" or .name == "daijia_bluetooth_wifi_degrade_switch" or .name == "daijia_weixin_publish_login" or .name == "daijia_estimate_recommend_degrade_switch" or .name == "daijia_yugu_policy_switch" or .name == "daijia_home_location_guide_switch" or .name == "daijia_estimate_switch"))
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/bronze\/pinchengle_homepage_layout$
   actions:
   - response_body:
@@ -103,6 +106,7 @@ rewrites:
   actions:
   - response_body:
       jq: del(.rec_destination)
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https:\/\/common\.diditaxi\.com\.cn\/user_common\/itineraryList\?
   actions:
   - response_body:

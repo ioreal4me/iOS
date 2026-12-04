@@ -216,6 +216,7 @@ rewrites:
   actions:
   - response_body:
       jq: del(.result.dy_module.irregular_banner_dy)
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
   actions:
   - response_body:

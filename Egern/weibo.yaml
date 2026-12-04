@@ -17,22 +17,27 @@ rewrites:
       headers:
         Content-Type: application/json
       body: '{}'
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https?:\/\/api\.weibo\.cn\/2\/statuses\/.*timeline
   actions:
   - response_body:
       jq: del(.ad, .advertises, .trends) | if .statuses then .statuses |= map(select(.mblogtypename != "广告")) | .statuses |= map(select(.mblogtypename != "廣告")) | .statuses |= map(select(.mblogtypename != "热推")) | .statuses |= map(select(.mblogtypename != "熱推")) | .statuses |= map(select(.promotion.type != "ad")) end
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads&
   actions:
   - response_body:
       jq: .data |= . + {"ad_list":[],"pic_ad":[],"gdt_video_ad_ios":[],"display_ad":0,"ad_ios_id":null,"app_ad_ios_id":null,"reserve_ad_ios_id":"","reserve_app_ad_ios_id":"","ad_duration":604800,"ad_cd_interval":604800}
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&
   actions:
   - response_body:
       jq: if .data.order then .data.order = ["search_topic"] end
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic&
   actions:
   - response_body:
       jq: if .data.search_topic.cards[0].type == "searchtop" then del(.data.search_topic.cards[0]) end
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center&
   actions:
   - response_body:

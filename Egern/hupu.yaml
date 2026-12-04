@@ -49,6 +49,7 @@ rewrites:
       headers:
         Content-Type: application/json
       body: '{}'
+# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
 - match: (?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/interfaceAd/getOther
   actions:
   - response_body:
