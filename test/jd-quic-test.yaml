@@ -1,6 +1,10 @@
-name: 京东开屏QUIC测试
-description: 拒绝360buyimg的QUIC/UDP，强制开屏素材走TCP以便拦截
+name: 京东开屏离线包测试
+description: 拒绝360buyimg的QUIC/UDP，并拦截全部京东离线包下载
 icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/jd.png
+
+url_rewrites:
+  - match: '^https?://[^/]+\.360buyimg\.com/app\.m\.jd\.com/zip/'
+    location: http://reject-200/
 
 rules:
   - and:
@@ -17,3 +21,7 @@ rules:
         - protocol:
             match: udp
       policy: REJECT
+
+mitm:
+  hostnames:
+    - "*.360buyimg.com"
