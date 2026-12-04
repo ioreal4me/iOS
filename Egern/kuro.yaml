@@ -1,5 +1,5 @@
 name: 库街区
-description: 移除开屏广告、弹窗广告、搜索页面的热搜及话题热榜。
+description: 过滤库街区广告
 icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/kuro.png
 dns: {}
 rewrites:
