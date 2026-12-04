@@ -5,7 +5,7 @@ icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/pdd.png
 body_rewrites:
   - response_jq:
       match: '^https://api\.pinduoduo\.com/api/cappuccino/splash'
-      filter: '.splash_list = [] | .size = 0 | .valid_splash_id = 0'
+      filter: '.splash_list |= map(.show_times = 0 | .end_time = 0)'
 
 mitm:
   hostnames:
