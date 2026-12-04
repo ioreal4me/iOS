@@ -49,39 +49,32 @@ rewrites:
       headers:
         Content-Type: application/json
       body: '{}'
-# ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
-- match: (?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/interfaceAd/getOther
-  actions:
-  - response_body:
-      jq: .ad_code = -41 | .ads = [] | if has("interval") then .interval = 0 else . end
-- match: (?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more
-  actions:
-  - response_body:
-      jq: del(.result.inviteInfo) | del(.result.vipInfo)
-- match: (?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/buffer/hotList
-  actions:
-  - response_body:
-      jq: .result.topBanner = []
-- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/topics/\d
-  actions:
-  - response_body:
-      jq: .data.topicResources = []
-- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/topics/topicSquareDetail
-  actions:
-  - response_body:
-      jq: .data.list |= map(select(.cate_id != -99))
-- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data
-  actions:
-  - response_body:
-      jq: .data.cards |= map(select(.code != "multiIcon"))
-- match: (?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplbffapi/device/v1/nav/content
-  actions:
-  - response_body:
-      jq: .result.components |= map(select(.order != 5))
-- match: (?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tab/cardModule
-  actions:
-  - response_body:
-      jq: .data = {}
+body_rewrites:
+  # ciallo~
+  - response_jq:
+      match: '(?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/interfaceAd/getOther'
+      filter: '.ad_code = -41 | .ads = [] | if has("interval") then .interval = 0 else . end'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more'
+      filter: 'del(.result.inviteInfo) | del(.result.vipInfo)'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/buffer/hotList'
+      filter: '.result.topBanner = []'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/topics/\d'
+      filter: '.data.topicResources = []'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/topics/topicSquareDetail'
+      filter: '.data.list |= map(select(.cate_id != -99))'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data'
+      filter: '.data.cards |= map(select(.code != "multiIcon"))'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplbffapi/device/v1/nav/content'
+      filter: '.result.components |= map(select(.order != 5))'
+  - response_jq:
+      match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tab/cardModule'
+      filter: '.data = {}'
 mitm:
   hostnames:
     includes:
