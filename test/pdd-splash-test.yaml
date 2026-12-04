@@ -1,0 +1,12 @@
+name: 拼多多开屏断供测试
+description: 移除开屏广告
+icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/pdd.png
+
+url_rewrites:
+  - match: "^https?://api\\.(pinduoduo|yangkeduo)\\.com/api/cappuccino/splash"
+    location: http://reject/
+
+mitm:
+  hostnames:
+    - api.pinduoduo.com
+    - api.yangkeduo.com
