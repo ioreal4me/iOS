@@ -11,7 +11,7 @@
 Google：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FGoogle.yaml
 酷安：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fcoolapk.yaml
 滴滴：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fdidi.yaml
-闲鱼（纯 jq 版）：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish.yaml
+闲鱼：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish.yaml
 闲鱼（脚本版）：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish-js.yaml
 虎扑：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fhupu.yaml
 京东：egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fjd.yaml

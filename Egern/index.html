@@ -2,36 +2,64 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Egern 模块一键导入</title>
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; margin: 24px; line-height: 1.6; }
-  h1 { font-size: 22px; }
-  ul { list-style: none; padding: 0; }
-  li { margin: 10px 0; }
-  a { display: block; padding: 12px 16px; border: 1px solid #8884; border-radius: 12px; text-decoration: none; color: inherit; }
-  a:active { opacity: .6; }
-  @media (prefers-color-scheme: dark) { body { background: #000; color: #fff; } }
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    margin: 0; padding: 40px 20px 48px;
+    background: #f2f2f7; color: #000;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: .2px; margin: 0 4px 6px; }
+  .sub { font-size: 15px; color: #8a8a8e; margin: 0 4px 24px; }
+  .card { background: #fff; border-radius: 16px; overflow: hidden; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px; text-decoration: none; color: inherit;
+    border-bottom: .5px solid rgba(60,60,67,.18);
+  }
+  .row:last-child { border-bottom: none; }
+  .row:active { background: rgba(120,120,128,.16); }
+  .row img { width: 42px; height: 42px; border-radius: 10px; flex: none; }
+  .name { flex: 1; font-size: 17px; }
+  .btn {
+    flex: none; font-size: 15px; font-weight: 600; color: #007aff;
+    background: rgba(0,122,255,.12); padding: 6px 16px; border-radius: 999px;
+  }
+  .foot { text-align: center; font-size: 13px; color: #8a8a8e; margin-top: 24px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #000; color: #fff; }
+    .card { background: #1c1c1e; }
+    .row { border-bottom-color: rgba(84,84,88,.5); }
+    .btn { color: #0a84ff; background: rgba(10,132,255,.18); }
+  }
 </style>
 </head>
 <body>
-<h1>Egern 模块一键导入</h1>
-<ul>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2F12306.yaml">12306 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FGoogle.yaml">Google 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fcoolapk.yaml">酷安 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fdidi.yaml">滴滴 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish.yaml">闲鱼（纯 jq 版） 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish-js.yaml">闲鱼（脚本版） 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fhupu.yaml">虎扑 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fjd.yaml">京东 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fkuro.yaml">库街区 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FmiHoYo.yaml">米游社 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fpdd.yaml">拼多多 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Ftaobao.yaml">淘宝 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fweibo.yaml">微博轻享版 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FYouTube.lpx">YouTube 一键导入</a></li>
-    <li><a href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FSpotify.lpx">Spotify 一键导入</a></li>
-</ul>
+<div class="wrap">
+  <h1>Egern 模块</h1>
+  <p class="sub">点「导入」即可添加到 Egern</p>
+  <div class="card">
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2F12306.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/12306.png" alt=""><span class="name">12306</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FGoogle.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/Google.png" alt=""><span class="name">Google</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fcoolapk.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/coolapk.png" alt=""><span class="name">酷安</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fdidi.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/didi.png" alt=""><span class="name">滴滴</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/goofish.png" alt=""><span class="name">闲鱼</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish-js.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/goofish.png" alt=""><span class="name">闲鱼（脚本版）</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fhupu.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/hupu.png" alt=""><span class="name">虎扑</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fjd.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/jd.png" alt=""><span class="name">京东</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fkuro.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/kuro.png" alt=""><span class="name">库街区</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FmiHoYo.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/miHoYo.png" alt=""><span class="name">米游社</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fpdd.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/pdd.png" alt=""><span class="name">拼多多</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Ftaobao.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/taobao.png" alt=""><span class="name">淘宝</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fweibo.yaml"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/weibo.png" alt=""><span class="name">微博轻享版</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FYouTube.lpx"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/YouTube.png" alt=""><span class="name">YouTube</span><span class="btn">导入</span></a>
+      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FSpotify.lpx"><img src="https://raw.githubusercontent.com/ioreal4me/iOS/main/icon/Spotify.png" alt=""><span class="name">Spotify</span><span class="btn">导入</span></a>
+  </div>
+  <p class="foot">模块更新后在 Egern 内刷新即可，无需重新导入</p>
+</div>
 </body>
 </html>
