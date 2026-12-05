@@ -1,5 +1,5 @@
 #!name = YouTube 去广告（无日志测试）
-#!desc = 去除 YouTube App 广告 (信息流、搜索、Shorts 和播放器), 可选后台播放、隐藏 Shorts 货架和底栏按钮, 手填或远程频道黑名单, 字幕翻译为 zh-CN 或 en-US。需要 MITM 并信任证书。
+#!desc = 去除 YouTube App 广告 (信息流、搜索、Shorts 和播放器), 可选后台播放、隐藏 Shorts 货架和底栏按钮, 字幕翻译为 zh-CN 或 en-US。需要 MITM 并信任证书。
 #!openUrl = https://loon-plugins.vercel.app
 #!author = devchristian1337
 #!tag = YouTube, AdBlock
@@ -18,9 +18,6 @@ hide_home_shorts = switch,false,tag=隐藏首页 Shorts,desc=移除首页信息�
 hide_shorts_everywhere = switch,false,tag=隐藏所有 Shorts 货架,desc=移除 App 所有信息流的 Shorts 货架, 包括使用与首页相同货架布局的搜索结果、订阅和频道页。已包含首页货架, 无需再开首页开关。单个 Shorts 结果和 Shorts 标签保留
 hide_shorts_tab = switch,false,tag=隐藏 Shorts 标签,desc=移除 App 底栏的 Shorts 按钮。Shorts 仍可从信息流和频道进入。App 会缓存底栏约一小时, 重启 App 后才能看到变化
 hide_create_button = switch,false,tag=隐藏创建按钮,desc=移除 App 底栏的创建 (+) 按钮。仍可从其他入口上传。App 会缓存底栏约一小时, 重启 App 后才能看到变化
-blocked_channels = input,"",tag=屏蔽频道,desc=频道 ID、@handle 或完整频道名, 以空格分隔。优先用频道 ID, 名称带空格时用 handle 或 ID。留空禁用。只隐藏能识别出 UP 主的视频
-blocked_channels_url = input,"",tag=远程屏蔽频道 URL,desc=公开 HTTPS 纯文本直链 (如 GitHub Raw)。开启定时更新后, 本地缓存每小时刷新。如需立即刷新, 在定时更新开启时从插件脚本列表手动运行该脚本。与手填列表合并。留空禁用
-blocked_channels_update = switch,false,tag=屏蔽频道定时更新,desc=每小时刷新远程屏蔽频道列表。仅在使用远程列表 URL 时需要: 关闭时每小时任务被禁用, 也无法手动运行, 缓存列表保持不变
 
 [Rule]
 # Force API and playback negotiation to fall back from QUIC to TCP so MITM/scripts can inspect it. Media bodies are not rejected.
@@ -39,9 +36,6 @@ request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?
 ^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
 
 [Script]
-# Refreshes the channel list cache independently. The feed script only reads the cache and never waits for a remote download.
-# Updated 2026-10-28. Runs only when the scheduled update switch is on, so users without a remote list do not get an hourly task. Loon can also run this cron script manually from the script list, so no separate generic script is needed.
-cron "0 * * * *" script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request-nolog.min.js,timeout=10,enable={blocked_channels_update},argument=[{blocked_channels_url}],tag=YouTube 定时更新屏蔽频道
 http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request-nolog.min.js,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube 字幕目标语言
 http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{playback_region}],tag=YouTube 配置请求处理
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube Onesie 配置缓存
@@ -51,7 +45,7 @@ http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music
 # Bottom bar (guide endpoint, iOS app): removes the Shorts tab and the Create button when the switches are on. Always matched so either switch can enable it, the script passes the response through when both are off. Added 2026-10-31.
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_tab},{hide_create_button}],tag=YouTube 底栏 Shorts 标签与创建按钮
 # Search responses (protobuf, iOS app) are cleaned too: sponsored results and their dividers. The in-feed ad the Home feed loads a few seconds later (deferred update) is removed as well. Updated 2026-10-25.
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_home_shorts},{hide_shorts_everywhere},{blocked_channels},{blocked_channels_url}],tag=YouTube 信息流广告与 Shorts 货架处理
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_home_shorts},{hide_shorts_everywhere}],tag=YouTube 信息流广告与 Shorts 货架处理
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback}],tag=YouTube 播放响应与后台播放
 
 [Mitm]
