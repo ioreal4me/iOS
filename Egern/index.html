@@ -13,8 +13,8 @@
     background: #f2f2f7; color: #000;
   }
   .wrap { max-width: 520px; margin: 0 auto; }
-  h1 { font-size: 30px; font-weight: 700; letter-spacing: .2px; margin: 0 4px 6px; }
-  .sub { font-size: 15px; color: #8a8a8e; margin: 0 4px 24px; }
+  .logo { display: block; width: 88px; height: 88px; border-radius: 21px; margin: 0 auto 14px; box-shadow: 0 10px 28px rgba(31,45,80,.18); }
+  .sub { font-size: 15px; color: #8a8a8e; margin: 0 4px 24px; text-align: center; }
   .card { background: #fff; border-radius: 16px; overflow: hidden; }
   .row {
     display: flex; align-items: center; gap: 14px;
@@ -22,7 +22,7 @@
     border-bottom: .5px solid rgba(60,60,67,.18);
   }
   .row:last-child { border-bottom: none; }
-  .row:active { background: rgba(120,120,128,.16); }
+  .btn:active { background: rgba(0,122,255,.28); }
   .row img { width: 42px; height: 42px; border-radius: 10px; flex: none; }
   .name { flex: 1; font-size: 17px; }
   .btn {
@@ -35,28 +35,29 @@
     .card { background: #1c1c1e; }
     .row { border-bottom-color: rgba(84,84,88,.5); }
     .btn { color: #0a84ff; background: rgba(10,132,255,.18); }
+    .logo { filter: invert(1) hue-rotate(180deg); box-shadow: 0 10px 28px rgba(0,0,0,.55); }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Egern 模块</h1>
+  <img class="logo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/42/12/5d/42125db1-6a4f-de58-cf03-72bf8e2e4354/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg" alt="Egern">
   <p class="sub">点「导入」即可添加到 Egern</p>
   <div class="card">
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2F12306.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/05/62/ad056221-9f87-c034-ce27-00c21a921bf3/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">12306</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FGoogle.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/94/cd/32/94cd32d1-0249-b241-d493-617b6f03853c/SuperG_ios26-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">Google</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fcoolapk.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2d/69/f6/2d69f670-38b3-efc2-002a-942b4dc9d5f9/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg" alt=""><span class="name">酷安</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fdidi.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/82/63/c28263a6-5164-3a1d-615c-5dae46533ed2/AppIcon_default-0-0-1x_U007emarketing-0-6-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">滴滴</span><span class="btn">导入</span></a>
-      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/f6/fc/80f6fcf7-83e3-92f1-13c3-009be069b15c/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.jpg" alt=""><span class="name">闲鱼</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish.yaml">jq</a><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish-js.yaml">脚本</a></div>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fhupu.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/67/f9/78/67f97801-7644-1870-327b-1a9e56cfe8c1/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/256x256bb.jpg" alt=""><span class="name">虎扑</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fjd.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/53/22/1f/53221f38-119f-2d37-6bef-b1c9ee47b1d9/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">京东</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fkuro.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1c/fa/85/1cfa85fb-2646-95a4-33b2-f00389d001bb/KRAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg" alt=""><span class="name">库街区</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FmiHoYo.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/33/e7/ef/33e7ef2a-bcdc-0758-e40f-c368c5e3acae/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg" alt=""><span class="name">米游社</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fpdd.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/19/af441955-612d-3cf5-238c-f33dad93d7ff/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">拼多多</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Ftaobao.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/90/f1/d390f174-dd28-9b27-eefd-df98d67fe764/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg" alt=""><span class="name">淘宝</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fweibo.yaml"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/5c/fc/745cfc55-45c7-6696-9f21-3c22a575e691/WeiboAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg" alt=""><span class="name">微博轻享版</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FYouTube.lpx"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">YouTube</span><span class="btn">导入</span></a>
-      <a class="row" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FSpotify.lpx"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/64/cd/17/64cd17f1-38e2-34d0-4c84-2237462a742c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">Spotify</span><span class="btn">导入</span></a>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/05/62/ad056221-9f87-c034-ce27-00c21a921bf3/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">12306</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2F12306.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/94/cd/32/94cd32d1-0249-b241-d493-617b6f03853c/SuperG_ios26-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">Google</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FGoogle.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2d/69/f6/2d69f670-38b3-efc2-002a-942b4dc9d5f9/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg" alt=""><span class="name">酷安</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fcoolapk.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/82/63/c28263a6-5164-3a1d-615c-5dae46533ed2/AppIcon_default-0-0-1x_U007emarketing-0-6-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">滴滴</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fdidi.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/f6/fc/80f6fcf7-83e3-92f1-13c3-009be069b15c/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.jpg" alt=""><span class="name">闲鱼</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fgoofish.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/67/f9/78/67f97801-7644-1870-327b-1a9e56cfe8c1/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/256x256bb.jpg" alt=""><span class="name">虎扑</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fhupu.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/53/22/1f/53221f38-119f-2d37-6bef-b1c9ee47b1d9/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">京东</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fjd.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1c/fa/85/1cfa85fb-2646-95a4-33b2-f00389d001bb/KRAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg" alt=""><span class="name">库街区</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fkuro.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/33/e7/ef/33e7ef2a-bcdc-0758-e40f-c368c5e3acae/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg" alt=""><span class="name">米游社</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2FmiHoYo.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/19/af441955-612d-3cf5-238c-f33dad93d7ff/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">拼多多</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fpdd.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/90/f1/d390f174-dd28-9b27-eefd-df98d67fe764/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg" alt=""><span class="name">淘宝</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Ftaobao.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/5c/fc/745cfc55-45c7-6696-9f21-3c22a575e691/WeiboAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg" alt=""><span class="name">微博轻享版</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FEgern%2Fmain%2FModule%2Fweibo.yaml">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">YouTube</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FYouTube.lpx">导入</a></div>
+      <div class="row"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/64/cd/17/64cd17f1-38e2-34d0-4c84-2237462a742c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg" alt=""><span class="name">Spotify</span><a class="btn" href="egern:/modules/new?url=https%3A%2F%2Fraw.githubusercontent.com%2Fioreal4me%2FStreaming%2Fmain%2FSpotify.lpx">导入</a></div>
   </div>
   <p class="foot">模块更新后在 Egern 内刷新即可，无需重新导入</p>
 </div>
