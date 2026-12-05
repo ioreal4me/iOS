@@ -30,12 +30,27 @@
     background: rgba(0,122,255,.12); padding: 6px 16px; border-radius: 999px;
   }
   .foot { text-align: center; font-size: 13px; color: #8a8a8e; margin-top: 24px; }
+  @media (min-width: 760px) {
+    .wrap { max-width: 960px; }
+    .card { background: transparent; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row { background: #fff; border-radius: 16px; border-bottom: none; }
+  }
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1180px; }
+    .card { grid-template-columns: 1fr 1fr 1fr; }
+  }
   @media (prefers-color-scheme: dark) {
-    body { background: #000; color: #fff; }
-    .card { background: #1c1c1e; }
-    .row { border-bottom-color: rgba(84,84,88,.5); }
-    .btn { color: #0a84ff; background: rgba(10,132,255,.18); }
+    body { background: #0d1117; color: #e6edf3; }
+    .sub, .foot { color: #8b949e; }
+    .card { background: #161b22; }
+    .row { border-bottom-color: #21262d; }
+    .btn { color: #58a6ff; background: rgba(56,139,253,.15); }
+    .btn:active { background: rgba(56,139,253,.32); }
     .logo { filter: invert(1) hue-rotate(180deg); box-shadow: none; }
+  }
+  @media (min-width: 760px) and (prefers-color-scheme: dark) {
+    .card { background: transparent; }
+    .row { background: #161b22; }
   }
 </style>
 </head>
