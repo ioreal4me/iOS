@@ -1,5 +1,5 @@
 #!name = YouTube 去广告（无日志测试）
-#!desc = 去除 YouTube App 广告 (信息流、搜索、Shorts 和播放器), 可选后台播放、隐藏 Shorts 货架和底栏按钮, 字幕翻译为 zh-CN 或 en-US。需要 MITM 并信任证书。
+#!desc = 去除 YouTube App 广告 (信息流、搜索、Shorts 和播放器), 可选后台播放、隐藏 Shorts 货架和底栏按钮。需要 MITM 并信任证书。
 #!openUrl = https://loon-plugins.vercel.app
 #!author = devchristian1337
 #!tag = YouTube, AdBlock
@@ -12,8 +12,6 @@
 [Argument]
 background_playback = switch,false,tag=后台播放,desc=切换 App 或锁屏后, 普通视频的音频继续播放。直播和受限内容仍由 YouTube 决定
 playback_region = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放请求区域,desc=original 保持当前区域。只改播放请求的 client gl 参数, 出口 IP 不变。不影响去广告
-translation_enabled = switch,false,tag=字幕翻译,desc=把已有字幕翻译为所选目标语言。关闭时保留原始字幕请求
-translation_target = select,"zh-CN","en-US",tag=字幕目标语言,desc=只转换已有字幕轨道 (简体中文 zh-CN 或美式英语 en-US)。没有字幕的视频无法翻译。音轨、标题和简介不变
 hide_home_shorts = switch,false,tag=隐藏首页 Shorts,desc=移除首页信息流的 Shorts 货架。其他页面保留, 底部 Shorts 标签有单独开关
 hide_shorts_everywhere = switch,false,tag=隐藏所有 Shorts 货架,desc=移除 App 所有信息流的 Shorts 货架, 包括使用与首页相同货架布局的搜索结果、订阅和频道页。已包含首页货架, 无需再开首页开关。单个 Shorts 结果和 Shorts 标签保留
 hide_shorts_tab = switch,false,tag=隐藏 Shorts 标签,desc=移除 App 底栏的 Shorts 按钮。Shorts 仍可从信息流和频道进入。App 会缓存底栏约一小时, 重启 App 后才能看到变化
@@ -36,7 +34,6 @@ request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?
 ^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
 
 [Script]
-http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request-nolog.min.js,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube 字幕目标语言
 http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/request-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{playback_region}],tag=YouTube 配置请求处理
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/iOS/main/test/Scripts/YouTube/response-nolog.min.js,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube Onesie 配置缓存
 
